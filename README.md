@@ -27,8 +27,11 @@ Time limit: 10 minutes. Write only OVERVIEW.md, and change no other file.
 
 To have the overview skill in every project on a computer, copy the folder `skills/project-overview` into `~/.claude/skills/`.
 
+When the app works, [PROMPTS.md](PROMPTS.md) has three prompts to paste: criticize it, improve it, and test how well you can explain it.
+
 ## What is inside
 
+- `PROMPTS.md`: prompts for after the build
 - `templates/`: a fast local check for web projects, and an overview page that shows the design and progress
 - `START.md`: the steps Claude follows, and which skills fit which task
 - `CLAUDE.md`: working rules copied into the new project
