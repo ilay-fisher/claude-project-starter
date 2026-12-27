@@ -36,3 +36,12 @@ Good parts: the AI module with its tests; a separate screen; a separate outside 
 Give each subagent: its goal and how to check it, the files it owns, the files it may read but not change, the exact types and interfaces to use, and the test command. It must not install packages, change shared files, commit, or start a server on a port another one uses. If it needs a shared file changed, it stops and reports.
 
 While they work, the lead does not touch their files. It can write the README or prepare the joining.
+
+## The overview page
+
+`docs/overview/index.html` shows the user, and anyone they present to, what is being built. `PLAN.md` and the shared types stay the source for the work; the page only shows them.
+
+- Only the lead session edits it, and only `data.js`. Subagents neither read nor change it.
+- Update it at four moments: after the plan, after the base, after joining, and at the end. It should take a minute, not more.
+- Every status and check result comes from a real run. Write "not run" when it was not run.
+- In the subagent phase, a subagent runs only its own tests. The lead runs the checks after joining.

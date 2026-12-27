@@ -22,6 +22,17 @@ echo '!.env.example' >> .gitignore
 mv app-new/* app-new/.[!.]* . 2>/dev/null; rmdir app-new
 echo '@AGENTS.md' >> CLAUDE.md
 npm install --no-audit --no-fund
+npm install -D vitest @types/node@24 --no-audit --no-fund
+npm pkg set name=my-app scripts.check="node scripts/check.mjs" scripts.check:full="node scripts/check.mjs --full"
 ```
 
-`AGENTS.md` comes from Next.js and points to the docs for the installed version. Follow it instead of memory. Change the name in `package.json` from `app-new`.
+`AGENTS.md` comes from Next.js and points to the docs for the installed version. Follow it instead of memory. `@types/node` is raised because the version Next.js pins makes the Vitest install fail. The two check scripts need `scripts/check.mjs`, copied in step 5 of `START.md`.
+
+## Checks
+
+- `npm run check`: types and tests, a few seconds. Run it after every step and before every commit.
+- `npm run check:full`: tests, lint and a production build. Run it after joining parallel work and at the end.
+- Everything runs on this computer. Add a CI service only if the user asks.
+- Test what would hurt: the core rules, input checks, and one failure of each outside service. Do not test styling or simple pass-through code.
+- Keep the quick check under 15 seconds. If it grows, find the slow test first; no test calls a real service or waits for real time.
+- Near the end, go through the main flow once in a real browser, and save one screenshot to `docs/overview/`.

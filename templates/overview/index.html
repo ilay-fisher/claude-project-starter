@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project overview</title>
+<style>
+  :root { --bg:#f6f7f5; --panel:#fff; --ink:#1b211d; --soft:#5a645d; --line:#d5dbd6; --main:#1c6b4a; --warn:#a14b12; --bad:#b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141816; --panel:#1d2320; --ink:#e9eeea; --soft:#a3aea6; --line:#343d37; --main:#6fcf9f; --warn:#f0a56b; --bad:#ff8a80; } }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.5 system-ui, sans-serif }
+  main { max-width:1080px; margin:0 auto; padding:40px 24px 64px }
+  h1 { font-size:2.2rem; line-height:1.15; margin:0 0 8px; text-wrap:balance }
+  h2 { font-size:1.25rem; margin:44px 0 14px }
+  p { margin:0; max-width:65ch }
+  .soft, small { color:var(--soft) } small { font-size:.85rem }
+  code { font:.82rem ui-monospace, monospace; color:var(--soft); overflow-wrap:anywhere }
+  .layer { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px 16px }
+  .layer > b { display:block; margin-bottom:10px; color:var(--main) }
+  .parts { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px }
+  .part { border:1px solid var(--line); border-radius:7px; padding:10px 12px; display:grid; gap:2px }
+  .down { text-align:center; padding:6px 0; color:var(--soft); font-size:.92rem }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap:0 48px }
+  ol, ul { margin:0; padding-left:1.3em } li { margin:6px 0 }
+  .rows { list-style:none; padding:0 } .rows li { display:grid; grid-template-columns:76px 1fr; gap:10px; margin:0; padding:8px 0; border-bottom:1px solid var(--line) }
+  .s { font-weight:600 } .done, .pass { color:var(--main) } .doing { color:var(--warn) } .fail { color:var(--bad) } .todo, .cut, .not { color:var(--soft) }
+  .scroll { overflow-x:auto } table { border-collapse:collapse; width:100% } th, td { text-align:left; vertical-align:top; padding:9px 16px 9px 0; border-bottom:1px solid var(--line) } th { color:var(--soft); font-weight:500 }
+  figure { margin:0 } img { width:100%; border:1px solid var(--line); border-radius:8px } .shots { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:20px }
+</style>
+</head>
+<body>
+<main id="page">This page needs data.js beside it.</main>
+<script src="data.js"></script>
+<script>
+  // Draws the page from data.js. Text is always inserted as text, never as HTML.
+  const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter((k) => k != null && k !== '')); return e }
+  const d = window.OVERVIEW
+  if (d) {
+    const page = document.getElementById('page'); page.replaceChildren()
+    document.title = d.title
+    const section = (title, body, has = true) => has && el('section', '', el('h2', '', title), body)
+    const done = d.steps.filter((s) => s.status === 'done').length, live = d.steps.filter((s) => s.status !== 'cut').length
+    const row = (state, ...kids) => el('li', '', el('span', 's ' + state.split(' ')[0], state), el('span', '', ...kids))
+    const table = (heads, rows) => el('div', 'scroll', el('table', '', el('thead', '', el('tr', '', ...heads.map((h) => el('th', '', h)))), el('tbody', '', ...rows.map((r) => el('tr', '', ...r.map((c) => el('td', '', c)))))))
+    page.append(...[
+      el('h1', '', d.title), el('p', '', d.summary), el('p', 'soft', `${done} of ${live} steps done. Updated ${d.updated}.`),
+      section('How it is built', el('div', '', ...d.layers.flatMap((l, i) => [
+        el('div', 'layer', el('b', '', l.name), el('div', 'parts', ...l.parts.map((p) => el('div', 'part', el('span', '', p.name), p.note && el('small', '', p.note), p.file && el('code', '', p.file))))),
+        i < d.layers.length - 1 && el('div', 'down', '↓ ' + (l.to || '')),
+      ].filter(Boolean)))),
+      section('See it working', el('div', 'shots', ...d.images.map((m) => { const img = el('img'); img.src = m.src; img.alt = m.caption; return el('figure', '', img, el('figcaption', 'soft', m.caption)) })), d.images.length),
+      el('div', 'cols',
+        section(d.flow.name, el('ol', '', ...d.flow.steps.map((s) => el('li', '', s)))),
+        section('Progress', el('ul', 'rows', ...d.steps.map((s) => row(s.status, s.name, s.by && el('small', '', ' (' + s.by + ')'))))),
+        section('Checks', el('ul', 'rows', ...d.checks.map((c) => row(c.result, c.name, c.detail && el('small', '', ' ' + c.detail))))),
+        section('Left out on purpose', el('ul', '', ...d.leftOut.map((s) => el('li', '', s))), d.leftOut.length)),
+      section('Decisions', table(['Choice', 'Why', 'Instead of'], d.decisions.map((x) => [x.choice, x.why, x.instead])), d.decisions.length),
+      section('When something fails', table(['When', 'Then'], d.failures.map((x) => [x.when, x.then])), d.failures.length),
+    ].filter(Boolean))
+  }
+</script>
+</body>
+</html>

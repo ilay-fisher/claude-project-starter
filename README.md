@@ -22,6 +22,7 @@ To have the overview skill in every project on a computer, copy the folder `skil
 
 ## What is inside
 
+- `templates/`: a fast local check for web projects, and an overview page that shows the design and progress
 - `START.md`: the steps Claude follows, and which skills fit which task
 - `CLAUDE.md`: working rules copied into the new project
 - `skills/project-overview/`: explains an unfamiliar project and its pipelines, then maps problems worth noticing

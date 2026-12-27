@@ -55,6 +55,7 @@ Read the others only at the step that needs them: `frontend-design` (web) and `c
 - New project: run `git init` if needed, and add a `.gitignore` that covers secrets and build output.
 - Copy this folder's `CLAUDE.md` into the project root. If one exists, leave it and tell the user.
 - Copy the specs you chose into `docs/specs/`, so they are still there after this session.
+- Copy `templates/overview/` into `docs/overview/`. For a web project, also copy `templates/check.mjs` to `scripts/check.mjs`.
 - Commit these files in a new project, so the first app commit is clean.
 - In a repository that belongs to someone else, add none of these files to its commits.
 
@@ -71,5 +72,7 @@ Keep the plan under 700 words. If the user gave a time limit, fit the plan to it
 5. What happens when each outside service or AI model fails
 6. Steps in order, each small enough to run and commit; the first is one thin path through the whole app. For each step list the files it owns and the steps it depends on, then mark which steps can run in parallel after the first, if any
 7. What is left out
+
+Fill `docs/overview/data.js` from the plan, so the user can open `docs/overview/index.html` and see what will be built.
 
 Show the user a short summary, the total time if there is a limit, and the questions. Then stop and wait for approval. If you installed new plugins, say that restarting Claude Code now loads them, and give the prompt to continue with: `Read PLAN.md, CLAUDE.md and docs/specs/, then build step 1.`
