@@ -1,0 +1,30 @@
+# Project starter for Claude Code
+
+Give Claude a task and this folder. It chooses the skills and specs that fit the task, installs them, and plans the system before writing code.
+
+## Use
+
+Open Claude Code in an empty folder, or in a repository you want to fix, and paste:
+
+```
+Clone https://github.com/ilay-fisher/claude-project-starter into a temporary folder, read START.md there and follow it for this task:
+
+<paste the task here>
+
+Time limit: 60 minutes, including planning and my own review.
+```
+
+It stops with a plan for you to approve.
+
+For a project you do not know, use this as the task: `Give me an overview of this project, then map the problems.`
+
+To have the overview skill in every project on a computer, copy the folder `skills/project-overview` into `~/.claude/skills/`.
+
+## What is inside
+
+- `START.md`: the steps Claude follows, and which skills fit which task
+- `CLAUDE.md`: working rules copied into the new project
+- `skills/project-overview/`: explains an unfamiliar project and its pipelines, then maps problems worth noticing
+- `specs/`: default choices for web, Android, backend, services with AI, and working in existing code
+
+The skills are not stored here. They are installed from their own public repositories: `addyosmani/agent-skills`, `anthropics/claude-plugins-official` and `rcosteira79/android-skills`.
