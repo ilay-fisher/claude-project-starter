@@ -1,6 +1,6 @@
 # Time and sessions
 
-Use this when the user gives a time limit. Without one, use only the session rules.
+Use the clock rules when the user gives a time limit. The session and parallel rules always apply.
 
 ## Clock
 
@@ -18,7 +18,21 @@ Use this when the user gives a time limit. Without one, use only the session rul
 
 ## Sessions
 
-- One session builds. Do not split a small app between parallel builders: the parts depend on each other, and joining them costs time.
+- One session leads from start to finish: it owns the plan, the shared files, the joining and the commits. Parallel work goes to its subagents, so the user does not have to carry prompts and results between windows.
 - After the plan is approved, the user may restart Claude Code in the same folder. This loads the new skills and starts clean. The first prompt is: `Read PLAN.md, CLAUDE.md and docs/specs/, then build step 1.`
 - Near the end, a second session or a read-only subagent reviews the code against `PLAN.md`. It reports only what breaks a requirement or is incorrect, and changes no files.
 - After two failed attempts at the same problem, do not try a third in the same way. Write down what was learned, clear the conversation, and start from that.
+
+## Building in parallel
+
+Parallel work is faster only when the parts do not depend on each other. Use three phases:
+
+1. **Alone: the base.** The lead session builds the thin path, and with it everything the parts share: database schema, types, API shapes, the interface of each outside service, dependencies, and layout. Run it and commit.
+2. **Together: the parts.** Split only if at least two parts are left that are real work, touch different files, and need nothing from each other but the committed base. Use two or three subagents, started in one message. Otherwise continue alone.
+3. **Alone: the joining.** The lead reads each result, connects the parts, runs all tests and the app, fixes, and commits.
+
+Good parts: the AI module with its tests; a separate screen; a separate outside service. Bad parts: a screen and the API it is still defining; two features in the same file; "frontend" and "backend" with no agreed API shapes.
+
+Give each subagent: its goal and how to check it, the files it owns, the files it may read but not change, the exact types and interfaces to use, and the test command. It must not install packages, change shared files, commit, or start a server on a port another one uses. If it needs a shared file changed, it stops and reports.
+
+While they work, the lead does not touch their files. It can write the README or prepare the joining.

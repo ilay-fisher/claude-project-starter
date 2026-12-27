@@ -18,7 +18,7 @@ Pick only the rows the task needs. Core always applies.
 | You build an API or a server, or a web app stores data | nothing more | `specs/backend.md` |
 | Firebase is named | `claude plugin install firebase --marketplace anthropics/claude-plugins-official` | `specs/backend.md` |
 | It calls an outside service or an AI model | nothing more | `specs/services-and-ai.md` |
-| The user gives a time limit | nothing more | `specs/time-and-sessions.md` |
+| Always, before planning the steps | nothing more | `specs/time-and-sessions.md` |
 | The project already has code (fix, debug, extend) | nothing more | `specs/existing-code.md` and `skills/project-overview/SKILL.md` |
 
 For existing code, its own stack and rules win over the defaults in `specs/`. Unless the user already knows the project, run the project overview skill after step 2, and plan the fix only when the user has picked a problem. If the user asked only for an overview, install nothing and stop when it is done.
@@ -69,7 +69,7 @@ Keep the plan under 700 words. If the user gave a time limit, fit the plan to it
 3. Stack, with a one-line reason for each choice
 4. Data model, and the API if you build one
 5. What happens when each outside service or AI model fails
-6. Steps in order, each small enough to run and commit; the first is one thin path through the whole app
+6. Steps in order, each small enough to run and commit; the first is one thin path through the whole app. For each step list the files it owns and the steps it depends on, then mark which steps can run in parallel after the first, if any
 7. What is left out
 
 Show the user a short summary, the total time if there is a limit, and the questions. Then stop and wait for approval. If you installed new plugins, say that restarting Claude Code now loads them, and give the prompt to continue with: `Read PLAN.md, CLAUDE.md and docs/specs/, then build step 1.`
