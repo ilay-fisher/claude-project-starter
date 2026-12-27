@@ -42,6 +42,7 @@ While they work, the lead does not touch their files. It can write the README or
 `docs/overview/index.html` shows the user, and anyone they present to, what is being built. `PLAN.md` and the shared types stay the source for the work; the page only shows them.
 
 - Only the lead session edits it, and only `data.js`. Subagents neither read nor change it.
+- The page reads `data.js` again every five seconds, so the user can keep it open beside the session.
 - Update it at four moments: after the plan, after the base, after joining, and at the end. It should take a minute, not more.
 - Every status and check result comes from a real run. Write "not run" when it was not run.
 - In the subagent phase, a subagent runs only its own tests. The lead runs the checks after joining.

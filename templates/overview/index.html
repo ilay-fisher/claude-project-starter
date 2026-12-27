@@ -34,8 +34,11 @@
 <script>
   // Draws the page from data.js. Text is always inserted as text, never as HTML.
   const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter((k) => k != null && k !== '')); return e }
-  const d = window.OVERVIEW
-  if (d) {
+  let shown = ''
+  function draw() {
+    const d = window.OVERVIEW, now = JSON.stringify(d)
+    if (!d || now === shown) return
+    shown = now
     const page = document.getElementById('page'); page.replaceChildren()
     document.title = d.title
     const section = (title, body, has = true) => has && el('section', '', el('h2', '', title), body)
@@ -58,6 +61,13 @@
       section('When something fails', table(['When', 'Then'], d.failures.map((x) => [x.when, x.then])), d.failures.length),
     ].filter(Boolean))
   }
+  draw()
+  // Reads data.js again every 5 seconds, so an open page follows the work without a manual reload.
+  setInterval(() => {
+    const s = el('script'); s.src = 'data.js?t=' + Date.now()
+    s.onload = () => { draw(); s.remove() }; s.onerror = () => s.remove()
+    document.head.append(s)
+  }, 5000)
 </script>
 </body>
 </html>

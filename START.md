@@ -80,6 +80,6 @@ Keep the plan under 700 words. If the user gave a time limit, fit the plan to it
 6. Steps in order, each small enough to run and commit; the first is one thin path through the whole app. For each step list the files it owns and the steps it depends on, then mark which steps can run in parallel after the first, if any
 7. What is left out
 
-Fill `docs/overview/data.js` from the plan, so the user can open `docs/overview/index.html` and see what will be built.
+Fill `docs/overview/data.js` from the plan, then open the page in the user's browser: `open docs/overview/index.html` on a Mac, `start` on Windows, `xdg-open` on Linux. It shows what will be built and refreshes itself, so open it only once. Give the full path in the plan summary and again in the final report.
 
 Show the user a short summary, the total time if there is a limit, and the questions. Then stop and wait for approval. Ask the user to answer every question and approve in one message, for example `1 no, 2 yes, go`. An answer to one question is not approval: ask for the rest before building. If you installed new plugins, say that restarting Claude Code now loads them, and give the prompt to continue with: `Read PLAN.md, CLAUDE.md and docs/specs/, then build step 1.`
