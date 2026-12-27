@@ -75,4 +75,4 @@ Keep the plan under 700 words. If the user gave a time limit, fit the plan to it
 
 Fill `docs/overview/data.js` from the plan, so the user can open `docs/overview/index.html` and see what will be built.
 
-Show the user a short summary, the total time if there is a limit, and the questions. Then stop and wait for approval. If you installed new plugins, say that restarting Claude Code now loads them, and give the prompt to continue with: `Read PLAN.md, CLAUDE.md and docs/specs/, then build step 1.`
+Show the user a short summary, the total time if there is a limit, and the questions. Then stop and wait for approval. Ask the user to answer every question and approve in one message, for example `1 no, 2 yes, go`. An answer to one question is not approval: ask for the rest before building. If you installed new plugins, say that restarting Claude Code now loads them, and give the prompt to continue with: `Read PLAN.md, CLAUDE.md and docs/specs/, then build step 1.`
