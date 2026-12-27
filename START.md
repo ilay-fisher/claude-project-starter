@@ -33,7 +33,7 @@ If the task needs a key (an AI model, a map), check now whether one is set, with
 
 ## 3. Install
 
-Run the install commands for the chosen rows, one after another. They install for this user account, so say so. For a plugin that is already installed, the command changes nothing. Install no plugin that is not listed here.
+Run the install commands for the chosen rows, one after another. They install for this user account, so say so. For a plugin that is already installed, the command changes nothing. Install no plugin that is not listed here, and do not search for more skills.
 
 If the `claude` command is missing or an install fails, clone the repository with `git clone --depth 1` into a temporary folder outside the project and read the skills there. If that fails too, say so and continue with this folder only.
 
@@ -48,7 +48,14 @@ New plugins load only after a restart, so do not wait for them. Read the files d
 | Core | `skills/planning-and-task-breakdown/SKILL.md` | same |
 | Android | `skills/android-dev/SKILL.md` | search the clone for `android-dev/SKILL.md` |
 
-Read the others only at the step that needs them: `frontend-design` (web) and `compose` (Android) when building screens, `api-and-interface-design` for the API, `test-driven-development` for core logic, `debugging-and-error-recovery` when something breaks, `code-review-and-quality` at the end, and the built-in `claude-api` skill when writing the call to Claude. It is long, so do not load it to plan; the plan says "current Claude model, confirmed in step N".
+The list is short on purpose, because every extra file costs time and tokens:
+
+- **Building screens:** `frontend-design` (web) or `compose` (Android).
+- **Writing the call to Claude:** the built-in `claude-api` skill. It is long, so do not load it to plan; the plan says "current Claude model, confirmed in step N".
+- **Near the end:** one read-only review by the `code-reviewer` agent from `agent-skills`. If it is not available, give a normal subagent the file `agents/code-reviewer.md` from the plugin folder.
+- **Only after a first fix has failed:** `debugging-and-error-recovery`.
+
+Read no other skill unless the user asks. `CLAUDE.md` and the specs cover tests, the API and the checks.
 
 ## 5. Set up the project
 

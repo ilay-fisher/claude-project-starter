@@ -16,7 +16,14 @@ Time limit: 60 minutes, including planning and my own review.
 
 It stops with a plan for you to approve.
 
-For a project you do not know, use this as the task: `Give me an overview of this project, then map the problems.`
+For a project you do not know, open Claude Code inside it and paste:
+
+```
+Clone https://github.com/ilay-fisher/claude-project-starter into a temporary folder and follow skills/project-overview/SKILL.md there for this project.
+
+I want to understand: <the question, or "the whole system">
+Time limit: 10 minutes. Write only OVERVIEW.md, and change no other file.
+```
 
 To have the overview skill in every project on a computer, copy the folder `skills/project-overview` into `~/.claude/skills/`.
 
