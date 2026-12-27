@@ -1,6 +1,6 @@
 # Web defaults
 
-Use these unless the task says otherwise.
+Recommend these when agreeing on the design, unless the task points elsewhere. The user's choice wins.
 
 - TypeScript and Next.js (App Router), one project for screen and API.
 - Tailwind for styling. Vitest for logic tests. One browser check of the main flow, with `@playwright/test` as a dev dependency.
@@ -28,7 +28,7 @@ npm pkg set name=my-app scripts.check="node scripts/check.mjs" scripts.check:ful
 
 Keep the `&&` chain, so a failed step stops the rest. Never run `npm install` in a folder without its own `package.json`: npm then uses the nearest parent folder that has one, which can be the user's home folder.
 
-`AGENTS.md` comes from Next.js and points to the docs for the installed version. Follow it instead of memory. `@types/node` is raised because the version Next.js pins makes the Vitest install fail. The two check scripts need `scripts/check.mjs`, copied in step 5 of `START.md`.
+`AGENTS.md` comes from Next.js and points to the docs for the installed version. Follow it instead of memory. `@types/node` is raised because the version Next.js pins makes the Vitest install fail. The two check scripts need `scripts/check.mjs`, copied in step 6 of `START.md`.
 
 ## Checks
 

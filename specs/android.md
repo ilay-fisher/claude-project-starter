@@ -1,6 +1,6 @@
 # Android defaults
 
-Use these unless the task says otherwise.
+Recommend these when agreeing on the design, unless the task points elsewhere. The user's choice wins.
 
 - Kotlin and Jetpack Compose, one module, MVVM: ViewModel with StateFlow, repository layer. Pass dependencies by hand; no Hilt in a small app.
 - Room for stored data. Retrofit or Ktor for network calls.

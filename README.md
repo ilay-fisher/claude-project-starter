@@ -14,7 +14,7 @@ Clone https://github.com/ilay-fisher/claude-project-starter into a temporary fol
 Time limit: 60 minutes, including planning and my own review.
 ```
 
-It stops with a plan for you to approve.
+First it asks you to choose the main design decisions: environment, language, database, connections, services and unclear rules, each with options and a recommendation. Answer in one line, such as `1a 2b 3a`, or ask about any of them. Then it stops again with a plan for you to approve.
 
 For a project you do not know, open Claude Code inside it and paste:
 

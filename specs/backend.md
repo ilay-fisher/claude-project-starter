@@ -1,8 +1,8 @@
 # Backend and data defaults
 
-Use these unless the task says otherwise.
+Recommend these when agreeing on the design, unless the task points elsewhere. The user's choice wins.
 
-- SQLite: no server and no account. Use Postgres or Firebase only if the task asks for it and access is provided.
+- SQLite: no server and no account. Postgres or Firebase need a server or an account, so say what is ready on this computer when you offer them.
 - In Node 24, `node:sqlite` is built in. On older versions, check first or use `better-sqlite3`.
 - Keep all queries in one module. Use parameterized queries only.
 - Create tables from a schema file at startup, and add a seed command with sample data.
